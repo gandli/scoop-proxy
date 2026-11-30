@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="flow-title flow-desc">
   <title id="flow-title">scoop-proxy 自动更新流程</title>
-  <desc id="flow-desc">上游 GitHub Releases 发布新版后，每日 auto-update workflow 自动改写 manifest 并回填 hash，CI 深度测试校验 URL 与 hash，用户通过 scoop update 获取更新。</desc>
+  <desc id="flow-desc">上游 GitHub Releases 发布新版后，每周一 auto-update workflow 自动改写 manifest 并回填 hash，CI 深度测试校验 URL 与 hash，用户通过 scoop update 获取更新。</desc>
 
   <rect width="1200" height="260" rx="14" fill="#0B0F14"/>
 
@@ -16,7 +16,7 @@
   <g id="box-workflow">
     <rect x="450" y="48" width="300" height="104" rx="10" fill="#0D1117" stroke="#4ADE80" stroke-width="1.5"/>
     <text x="600" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#E6EDF3">auto-update</text>
-    <text x="600" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#4ADE80">每日 06:00 UTC</text>
+    <text x="600" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#4ADE80">每周一 06:00 UTC</text>
   </g>
 
   <line x1="750" y1="100" x2="822" y2="100" stroke="#8B949E" stroke-width="1.5"/>
