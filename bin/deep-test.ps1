@@ -1,15 +1,26 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Deep validation for the bucket: cross-manifest consistency, URL liveness,
-    autoupdate expansion and version resolution.
+    Deep validation for the bucket: static manifest rules, cross-manifest
+    consistency, URL liveness, autoupdate expansion and version resolution.
+
+.DESCRIPTION
+    Layer 1 runs offline and encodes the mistakes that used to reach main: an
+    architecture without an autoupdate counterpart, a version literal in a path
+    the weekly job cannot rewrite, and a checkver that silently truncates a tag.
+
+.PARAMETER SkipOnline
+    Keep the layer 1 and 2 checks, skip the URL liveness probes.
+
+.PARAMETER LintOnly
+    Run only the offline layers (1 and 2), fast enough for a pre-commit check.
 
 .NOTES
     Exit code = number of hard failures. Warnings do not fail the run.
     Set GH_TOKEN env var to authenticate GitHub API calls (rate limits).
 #>
 [CmdletBinding()]
-param([switch]$SkipOnline)
+param([switch]$SkipOnline, [switch]$LintOnly)
 
 $ErrorActionPreference = 'Continue'
 $bucketRoot = Split-Path $PSScriptRoot -Parent
@@ -42,11 +53,119 @@ function Test-Url([string]$url, [string]$name) {
     }
 }
 
+# a field that carries the current version is only safe when autoupdate rewrites
+# it; anything else stays frozen at the old version after the weekly bump
+function Test-VersionLiteral([string]$value, [string]$version) {
+    if ([string]::IsNullOrEmpty($value) -or [string]::IsNullOrEmpty($version)) { return $false }
+    return $value.Contains($version)
+}
+
+function Test-Rewritable($autoupdateValue) {
+    if ($null -eq $autoupdateValue) { return $false }
+    return ((@($autoupdateValue) -join '') -match '\$version')
+}
+
+# 'bin' accepts a string, an array of strings, and [target, name] pairs
+function Get-BinTargets($bin) {
+    $targets = @()
+    foreach ($entry in @($bin)) {
+        if ($null -eq $entry) { continue }
+        if ($entry -is [string]) { $targets += $entry }
+        else { $targets += [string]$entry[0] }
+    }
+    return $targets
+}
+
 # checkver: use $env:SCOOP_HOME if set (CI), else the local scoop install
 $checkver = if ($env:SCOOP_HOME) { Join-Path $env:SCOOP_HOME 'bin\checkver.ps1' }
             else { "$env:USERPROFILE\scoop\apps\scoop\current\bin\checkver.ps1" }
 
 $manifests = Get-ChildItem $bucketDir -Filter *.json
+
+Write-Host "`n=== Layer 1: static manifest rules ==="
+$archEntries = 0
+foreach ($f in $manifests) {
+    $m = Get-Content $f.FullName -Raw | ConvertFrom-Json
+    $name = $f.BaseName
+    $version = [string]$m.version
+    $au = $m.autoupdate
+    $archNames = @()
+    if ($m.architecture) { $archNames = @($m.architecture.PSObject.Properties.Name) }
+    $auArchNames = @()
+    if ($au -and $au.architecture) { $auArchNames = @($au.architecture.PSObject.Properties.Name) }
+    $auExtractTop = $null
+    $auBinTop = $null
+    if ($au -and $au.PSObject.Properties['extract_dir']) { $auExtractTop = $au.extract_dir }
+    if ($au -and $au.PSObject.Properties['bin']) { $auBinTop = $au.bin }
+
+    # an architecture the weekly job does not know about keeps its old url and
+    # hash forever, so the install breaks on the next release
+    foreach ($arch in $archNames) {
+        $archEntries++
+        if ($auArchNames -notcontains $arch) {
+            Write-Result $false "$name autoupdate covers $arch" 'architecture entry has no autoupdate.architecture counterpart'
+        }
+    }
+
+    if (Test-VersionLiteral ([string]$m.extract_dir) $version) {
+        Write-Result (Test-Rewritable $auExtractTop) "$name extract_dir is rewritable" 'extract_dir pins the version, autoupdate.extract_dir carries no $version'
+    }
+    foreach ($target in Get-BinTargets $m.bin) {
+        if (Test-VersionLiteral $target $version) {
+            Write-Result (Test-Rewritable $auBinTop) "$name bin is rewritable" 'bin pins the version, autoupdate.bin carries no $version'
+        }
+    }
+
+    foreach ($arch in $archNames) {
+        $a = $m.architecture.$arch
+        $aa = $null
+        if ($auArchNames -contains $arch) { $aa = $au.architecture.$arch }
+        $auExtract = $auExtractTop
+        $auBin = $auBinTop
+        if ($aa -and $aa.PSObject.Properties['extract_dir']) { $auExtract = $aa.extract_dir }
+        if ($aa -and $aa.PSObject.Properties['bin']) { $auBin = $aa.bin }
+
+        if (Test-VersionLiteral ([string]$a.extract_dir) $version) {
+            Write-Result (Test-Rewritable $auExtract) "$name/$arch extract_dir is rewritable" 'extract_dir pins the version, no autoupdate counterpart carries $version'
+        }
+        foreach ($target in Get-BinTargets $a.bin) {
+            if (Test-VersionLiteral $target $version) {
+                Write-Result (Test-Rewritable $auBin) "$name/$arch bin is rewritable" 'bin pins the version, no autoupdate counterpart carries $version'
+            }
+        }
+    }
+
+    # shortcuts and hook scripts are never rewritten by autoupdate
+    foreach ($shortcut in @($m.shortcuts)) {
+        if ($null -eq $shortcut) { continue }
+        $target = [string](@($shortcut)[0])
+        if (Test-VersionLiteral $target $version) {
+            Write-Result $false "$name shortcut target" 'shortcuts are not rewritten by autoupdate, drop the version literal'
+        }
+    }
+    foreach ($hook in 'pre_install', 'post_install') {
+        foreach ($line in @($m.$hook)) {
+            if ($null -eq $line) { continue }
+            if (Test-VersionLiteral ([string]$line) $version) {
+                Write-Result $false "$name $hook" 'hook scripts are not rewritten by autoupdate, drop the version literal'
+            }
+        }
+    }
+
+    # the default github checkver regex is (?:v|V)?([\d.-]+): a tag such as
+    # v1.19.8-chain.29 resolves to '1.19.8-' and v0.6.31+105 to '0.6.31', which
+    # then points the weekly job at an asset that does not exist
+    $defaultGithubRegex = $false
+    if ($m.checkver -eq 'github') {
+        $defaultGithubRegex = $true
+    } elseif ($m.checkver -and $m.checkver.github) {
+        if (-not $m.checkver.regex -and -not $m.checkver.re) { $defaultGithubRegex = $true }
+    }
+    if ($defaultGithubRegex -and $version -notmatch '^(?:v|V)?[\d.-]+$') {
+        Write-Result $false "$name checkver resolves the whole tag" 'the default github regex truncates this version, give checkver an explicit regex'
+    }
+}
+Write-Result $true "static rules ($($manifests.Count) manifests, $archEntries architecture entries)"
 
 Write-Host "`n=== Layer 2: cross-manifest consistency ==="
 $allBins = @{}
@@ -67,6 +186,12 @@ foreach ($f in $manifests) {
     }
 }
 Write-Result $true "shim uniqueness ($($allBins.Count) shims across $($manifests.Count) manifests)"
+
+if ($LintOnly) {
+    Write-Host "`n=== Summary: $($manifests.Count) manifests | FAIL $script:Failed | WARN $script:Warned (offline layers only) ==="
+    exit $script:Failed
+}
+
 
 Write-Host "`n=== Layer 3: URL liveness ==="
 foreach ($f in $manifests) {

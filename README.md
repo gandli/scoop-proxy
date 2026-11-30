@@ -114,7 +114,7 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 ## 特性
 
 - **每周一自动更新** — 定时 workflow 跟踪上游 release，自动改写版本并回填下载 hash。
-- **CI 深度测试** — 每个 commit 跑四层校验：官方 Pester 套件、跨 manifest shim 冲突扫描、URL 存活探测、autoupdate 展开验证（版本可解析、URL 无残留占位符、hash 源可用）。
+- **CI 深度测试** — 每个 commit 跑五层校验：官方 Pester 套件、静态规则（架构覆盖、版本字面量、checkver 正则）、跨 manifest shim 冲突扫描、URL 存活探测、autoupdate 展开验证（版本可解析、URL 无残留占位符、hash 源可用）。本地可用 `pwsh bin/deep-test.ps1 -LintOnly` 只跑前两层离线检查。
 - **hash 校验** — 优先使用上游官方校验文件或 GitHub release digest，无官方源时由 CI 下载回填。
 - **双架构** — manifest 覆盖 64bit 与 arm64（随上游发布而定）。
 
