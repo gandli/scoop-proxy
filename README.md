@@ -24,79 +24,81 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 
 ## 软件收录
 
+各表按名称字典序排列，忽略空格与标点。
+
 ### 代理内核
 
 | App | 说明 |
 |---|---|
 | [mihomo](https://github.com/MetaCubeX/mihomo) | mihomo (Clash Meta) 内核 |
 | [sing-box](https://github.com/SagerNet/sing-box) | sing-box 内核 |
-| [xray](https://github.com/XTLS/Xray-core) | Xray 内核 |
 | [v2ray](https://github.com/v2fly/v2ray-core) | Project V 的 v2ray 内核 |
+| [xray](https://github.com/XTLS/Xray-core) | Xray 内核 |
 
 ### GUI 客户端
 
 | App | 说明 |
 |---|---|
+| [Angela Mihomo](https://github.com/dukangalex/AngelaMihomo) | Bettbox 二次开发，支持按配置设置链式代理 |
+| [AnyPortal](https://github.com/AnyPortal/AnyPortal) | 可配置与管理 Xray / v2ray / sing-box / Clash / Mihomo 多内核 |
+| [Bettbox](https://github.com/appshubcc/Bettbox) | 基于 FlClash 早期版本重构的 Mihomo 多平台客户端 |
 | [bowel](https://github.com/21stware/bowel) | mihomo 客户端，覆盖 macOS / Windows / Linux / Android |
-| [v2rayN](https://github.com/2dust/v2rayN) | Xray / sing-box / mihomo 多内核 GUI |
-| [FlClash](https://github.com/chen08209/FlClash) | Flutter 构建的多平台 mihomo GUI |
-| [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) | 基于 Tauri 的 Clash Meta GUI |
-| [Clash Party](https://clashparty.org/) | Mihomo GUI |
-| [Sparkle](https://github.com/xishang0128/sparkle) | Mihomo Party 的 fork |
+| [Carton](https://github.com/821869798/carton) | 贴近官方 SFM 工作流的原生 sing-box 客户端 |
+| [ClashMi](https://github.com/KaringX/clashmi) | 跨平台 Clash Mihomo 客户端（64bit） |
+| [Clash.Mini](https://github.com/MetaCubeX/Clash.Mini) | 简洁的 mihomo GUI |
+| [ClashN](https://github.com/2dust/clashN) | Windows Mihomo GUI，可导入 Clash 配置与部分 V2Ray 订阅（需 .NET 8 Desktop Runtime） |
 | [Clash Nyanpasu](https://github.com/libnyanpasu/clash-nyanpasu) | 基于 Tauri 的 Clash GUI |
-| [Karing](https://github.com/KaringX/karing) | 兼容 Clash / sing-box / Shadowrocket 订阅的跨平台客户端 |
+| [Clash Party](https://clashparty.org/) | Mihomo GUI |
+| [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) | 基于 Tauri 的 Clash Meta GUI |
+| [Diodos Desktop](https://github.com/Devi766/Diodos) | Mihomo + Tauri 客户端，原名 FlyClash 桌面版 |
+| [FlClash](https://github.com/chen08209/FlClash) | Flutter 构建的多平台 mihomo GUI |
+| [FlClashX](https://github.com/pluralplay/FlClashX) | FlClash 社区分支，新增 Android 120Hz 与配置清理 |
+| [FlowZ](https://github.com/dododook/FlowZ) | sing-box 桌面客户端，支持链式代理与 TUN |
+| [Fluxora](https://github.com/Tiam9173/fluxora) | Flutter + Mihomo 多平台客户端，支持链式代理 |
 | [GUI.for.Clash](https://github.com/GUI-for-Cores/GUI.for.Clash) | 轻量 Lua 实现的 mihomo GUI |
 | [GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | 轻量 Lua 实现的 sing-box GUI |
-| [Throne](https://github.com/throneproj/Throne) | sing-box 驱动的跨平台代理 GUI（Nekoray 后继） |
-| [Husi](https://github.com/xchacha20-poly1305/husi) | sing-box GUI 客户端，内置 JBR 运行时（64bit） |
-| [SFW](https://sing-box.sagernet.org/clients/desktop/) | sing-box 官方 Windows GUI 客户端 |
-| [Clash.Mini](https://github.com/MetaCubeX/Clash.Mini) | 简洁的 mihomo GUI |
-| [Pandora-Box](https://github.com/snakem982/Pandora-Box) | 简洁的 mihomo 桌面客户端 |
-| [ClashMi](https://github.com/KaringX/clashmi) | 跨平台 Clash Mihomo 客户端（64bit） |
-| [Bettbox](https://github.com/appshubcc/Bettbox) | 基于 FlClash 早期版本重构的 Mihomo 多平台客户端 |
-| [FlClashX](https://github.com/pluralplay/FlClashX) | FlClash 社区分支，新增 Android 120Hz 与配置清理 |
-| [ClashN](https://github.com/2dust/clashN) | Windows Mihomo GUI，可导入 Clash 配置与部分 V2Ray 订阅（需 .NET 8 Desktop Runtime） |
-| [Angela Mihomo](https://github.com/dukangalex/AngelaMihomo) | Bettbox 二次开发，支持按配置设置链式代理 |
 | [Hiddify](https://github.com/hiddify/hiddify-app) | sing-box 多平台客户端，远程配置、自动选点与 TUN |
-| [NekoBox for PC](https://github.com/qr243vbi/nekobox) | Qt 桌面代理管理器，sing-box 内核，覆盖 Windows / Linux |
-| [Diodos Desktop](https://github.com/Devi766/Diodos) | Mihomo + Tauri 客户端，原名 FlyClash 桌面版 |
-| [Stelliberty](https://github.com/Kindness-Kismet/stelliberty) | 导入 Clash / Base64 订阅并启用系统代理的桌面客户端（需 .NET 11 Runtime） |
-| [ZedSecure](https://github.com/CluvexStudio/ZedSecure) | Xray / sing-box 多引擎客户端，链式代理与自动选路 |
-| [SingCast](https://github.com/mapleafgo/singcast) | 由 Clash for Flutter 演进，统一把多种订阅转换为 sing-box 配置 |
-| [Satelite](https://github.com/zn0wii/satelite-proxy) | Tauri 2 + Rust 客户端，sing-box / Xray / mihomo 多内核切换 |
-| [FlowZ](https://github.com/dododook/FlowZ) | sing-box 桌面客户端，支持链式代理与 TUN |
-| [Sing-Box Windows](https://github.com/xinggaoya/sing-box-windows) | Tauri 2 打造的 sing-box 客户端，带状态监控与内核管理 |
-| [OneXray](https://github.com/YuanDevTeam/OneXray) | Xray-core 跨平台客户端，规则路由与配置备份 |
-| [XrayUI](https://github.com/PhoenixNil/XrayUI-dev) | WinUI 3 + .NET 原生 Windows Xray 客户端，含 Mini 悬浮窗 |
-| [AnyPortal](https://github.com/AnyPortal/AnyPortal) | 可配置与管理 Xray / v2ray / sing-box / Clash / Mihomo 多内核 |
-| [Swell Proxy](https://github.com/yaog6700-bit/Swell-Proxy) | WinUI 3 + sing-box 原生客户端，规则分流与运行观测 |
+| [Husi](https://github.com/xchacha20-poly1305/husi) | sing-box GUI 客户端，内置 JBR 运行时（64bit） |
+| [Karing](https://github.com/KaringX/karing) | 兼容 Clash / sing-box / Shadowrocket 订阅的跨平台客户端 |
 | [Keqdroid](https://github.com/Lemonochka/keqdroid) | Flutter 客户端，内置 Xray 与 Mihomo |
-| [Carton](https://github.com/821869798/carton) | 贴近官方 SFM 工作流的原生 sing-box 客户端 |
-| [Fluxora](https://github.com/Tiam9173/fluxora) | Flutter + Mihomo 多平台客户端，支持链式代理 |
-| [NextBox](https://github.com/Efah-Dev/NextBox) | Windows 代理客户端，节点测速、实时连接与托盘控制 |
-| [Swell-Box](https://github.com/yaog6700-bit/Swell-Box) | Go + sing-box 轻量托盘客户端，内置官方 Web Dashboard |
+| [NekoBox for PC](https://github.com/qr243vbi/nekobox) | Qt 桌面代理管理器，sing-box 内核，覆盖 Windows / Linux |
 | [Netch](https://github.com/netchx/netch) | Windows 按进程接管 TCP / UDP 的代理工具（TUN/TAP 模式需 Npcap） |
-| [Sockrocket](https://github.com/sockrockets/sockrocket) | Sockrocket Rust 内核客户端，支持 SS / VMess / VLESS / Hysteria2 等 |
-| [Sudoku Desktop](https://github.com/SUDOKU-ASCII/sudoku-desktop) | Sudoku 协议桌面客户端，sudoku:// 节点配合 TUN |
-| [v2rayA](https://github.com/v2rayA/v2rayA) | 浏览器界面的 V2Ray / Xray 管理客户端 |
+| [NextBox](https://github.com/Efah-Dev/NextBox) | Windows 代理客户端，节点测速、实时连接与托盘控制 |
+| [OneXray](https://github.com/YuanDevTeam/OneXray) | Xray-core 跨平台客户端，规则路由与配置备份 |
+| [Pandora-Box](https://github.com/snakem982/Pandora-Box) | 简洁的 mihomo 桌面客户端 |
 | [Proxifier](https://www.proxifier.com/) | 按进程与规则把任意应用的连接转发到 SOCKS / HTTPS 代理（便携版，31 天试用） |
+| [Satelite](https://github.com/zn0wii/satelite-proxy) | Tauri 2 + Rust 客户端，sing-box / Xray / mihomo 多内核切换 |
+| [SFW](https://sing-box.sagernet.org/clients/desktop/) | sing-box 官方 Windows GUI 客户端 |
+| [Sing-Box Windows](https://github.com/xinggaoya/sing-box-windows) | Tauri 2 打造的 sing-box 客户端，带状态监控与内核管理 |
+| [SingCast](https://github.com/mapleafgo/singcast) | 由 Clash for Flutter 演进，统一把多种订阅转换为 sing-box 配置 |
+| [Sockrocket](https://github.com/sockrockets/sockrocket) | Sockrocket Rust 内核客户端，支持 SS / VMess / VLESS / Hysteria2 等 |
+| [Sparkle](https://github.com/xishang0128/sparkle) | Mihomo Party 的 fork |
+| [Stelliberty](https://github.com/Kindness-Kismet/stelliberty) | 导入 Clash / Base64 订阅并启用系统代理的桌面客户端（需 .NET 11 Runtime） |
+| [Sudoku Desktop](https://github.com/SUDOKU-ASCII/sudoku-desktop) | Sudoku 协议桌面客户端，sudoku:// 节点配合 TUN |
+| [Swell-Box](https://github.com/yaog6700-bit/Swell-Box) | Go + sing-box 轻量托盘客户端，内置官方 Web Dashboard |
+| [Swell Proxy](https://github.com/yaog6700-bit/Swell-Proxy) | WinUI 3 + sing-box 原生客户端，规则分流与运行观测 |
+| [Throne](https://github.com/throneproj/Throne) | sing-box 驱动的跨平台代理 GUI（Nekoray 后继） |
+| [v2rayA](https://github.com/v2rayA/v2rayA) | 浏览器界面的 V2Ray / Xray 管理客户端 |
+| [v2rayN](https://github.com/2dust/v2rayN) | Xray / sing-box / mihomo 多内核 GUI |
+| [XrayUI](https://github.com/PhoenixNil/XrayUI-dev) | WinUI 3 + .NET 原生 Windows Xray 客户端，含 Mini 悬浮窗 |
+| [ZedSecure](https://github.com/CluvexStudio/ZedSecure) | Xray / sing-box 多引擎客户端，链式代理与自动选路 |
 
 ### 命令行 / TUI
 
 | App | 说明 |
 |---|---|
-| [clashtui](https://github.com/JohanChane/clashtui) | mihomo / sing-box TUI 客户端 |
 | [Aether](https://github.com/CluvexStudio/Aether) | Rust 编写的 WARP 命令行客户端，支持 MASQUE / WireGuard，提供本地 SOCKS5 |
+| [clashtui](https://github.com/JohanChane/clashtui) | mihomo / sing-box TUI 客户端 |
 
 ### 组网与远程
 
 | App | 说明 |
 |---|---|
-| [Tailscale](https://tailscale.com) | 基于 WireGuard 的 mesh VPN（需管理员权限） |
-| [NetBird](https://netbird.io/) | 支持 SSO/MFA 的 WireGuard overlay 网络 |
-| [UU Remote 网易UU远程](https://uuyc.163.com/) | 网易远程桌面访问与控制工具（需管理员权限） |
-| [RustDesk](https://github.com/rustdesk/rustdesk) | 开源远程桌面软件（Rust 编写），支持自建服务器 |
 | [Kiri](https://github.com/libracoder/kiri) | 轻量容器运行时，内置本地域名与 Ngrok 替代隧道（需 WSL 2） |
+| [NetBird](https://netbird.io/) | 支持 SSO/MFA 的 WireGuard overlay 网络 |
+| [RustDesk](https://github.com/rustdesk/rustdesk) | 开源远程桌面软件（Rust 编写），支持自建服务器 |
+| [Tailscale](https://tailscale.com) | 基于 WireGuard 的 mesh VPN（需管理员权限） |
+| [UU Remote 网易UU远程](https://uuyc.163.com/) | 网易远程桌面访问与控制工具（需管理员权限） |
 
 ### 辅助工具
 
