@@ -24,7 +24,10 @@
             "Angela Mihomo"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/dukangalex/AngelaMihomo/releases/latest",
+        "regex": "\"tag_name\":\\s*\"v?([^\"]+)\""
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {

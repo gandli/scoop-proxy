@@ -23,7 +23,10 @@
             "AnyPortal"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/AnyPortal/AnyPortal/releases/latest",
+        "regex": "\"tag_name\":\\s*\"v?([^\"]+)\""
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
