@@ -55,12 +55,12 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 | [ClashMi](https://github.com/KaringX/clashmi) | 跨平台 Clash Mihomo 客户端（64bit） |
 | [Bettbox](https://github.com/appshubcc/Bettbox) | 基于 FlClash 早期版本重构的 Mihomo 多平台客户端 |
 | [FlClashX](https://github.com/pluralplay/FlClashX) | FlClash 社区分支，新增 Android 120Hz 与配置清理 |
-| [ClashN](https://github.com/2dust/clashN) | Windows Mihomo GUI，可导入 Clash 配置与部分 V2Ray 订阅 |
+| [ClashN](https://github.com/2dust/clashN) | Windows Mihomo GUI，可导入 Clash 配置与部分 V2Ray 订阅（需 .NET 8 Desktop Runtime） |
 | [Angela Mihomo](https://github.com/dukangalex/AngelaMihomo) | Bettbox 二次开发，支持按配置设置链式代理 |
 | [Hiddify](https://github.com/hiddify/hiddify-app) | sing-box 多平台客户端，远程配置、自动选点与 TUN |
 | [NekoBox for PC](https://github.com/qr243vbi/nekobox) | Qt 桌面代理管理器，sing-box 内核，覆盖 Windows / Linux |
 | [Diodos Desktop](https://github.com/Devi766/Diodos) | Mihomo + Tauri 客户端，原名 FlyClash 桌面版 |
-| [Stelliberty](https://github.com/Kindness-Kismet/stelliberty) | 导入 Clash / Base64 订阅并启用系统代理的桌面客户端 |
+| [Stelliberty](https://github.com/Kindness-Kismet/stelliberty) | 导入 Clash / Base64 订阅并启用系统代理的桌面客户端（需 .NET 11 Runtime） |
 | [ZedSecure](https://github.com/CluvexStudio/ZedSecure) | Xray / sing-box 多引擎客户端，链式代理与自动选路 |
 | [SingCast](https://github.com/mapleafgo/singcast) | 由 Clash for Flutter 演进，统一把多种订阅转换为 sing-box 配置 |
 | [Satelite](https://github.com/zn0wii/satelite-proxy) | Tauri 2 + Rust 客户端，sing-box / Xray / mihomo 多内核切换 |
@@ -75,17 +75,17 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 | [Fluxora](https://github.com/Tiam9173/fluxora) | Flutter + Mihomo 多平台客户端，支持链式代理 |
 | [NextBox](https://github.com/Efah-Dev/NextBox) | Windows 代理客户端，节点测速、实时连接与托盘控制 |
 | [Swell-Box](https://github.com/yaog6700-bit/Swell-Box) | Go + sing-box 轻量托盘客户端，内置官方 Web Dashboard |
-| [Netch](https://github.com/netchx/netch) | Windows 按进程接管 TCP / UDP 的代理工具 |
-| [Aether](https://github.com/CluvexStudio/Aether) | Rust 编写的 WARP 命令行客户端，支持 MASQUE / WireGuard |
+| [Netch](https://github.com/netchx/netch) | Windows 按进程接管 TCP / UDP 的代理工具（TUN/TAP 模式需 Npcap） |
 | [Sockrocket](https://github.com/sockrockets/sockrocket) | Sockrocket Rust 内核客户端，支持 SS / VMess / VLESS / Hysteria2 等 |
 | [Sudoku Desktop](https://github.com/SUDOKU-ASCII/sudoku-desktop) | Sudoku 协议桌面客户端，sudoku:// 节点配合 TUN |
 | [v2rayA](https://github.com/v2rayA/v2rayA) | 浏览器界面的 V2Ray / Xray 管理客户端 |
 
-### TUI
+### 命令行 / TUI
 
 | App | 说明 |
 |---|---|
 | [clashtui](https://github.com/JohanChane/clashtui) | mihomo / sing-box TUI 客户端 |
+| [Aether](https://github.com/CluvexStudio/Aether) | Rust 编写的 WARP 命令行客户端，支持 MASQUE / WireGuard，提供本地 SOCKS5 |
 
 ### 组网与远程
 

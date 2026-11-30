@@ -7,8 +7,8 @@
         "url": "https://github.com/Kindness-Kismet/stelliberty/blob/main/LICENSE"
     },
     "notes": [
-        "The Mihomo core is bundled as 'data\\core\\clash-mihomo-core.exe' in the app folder.",
-        "Requires the .NET Desktop Runtime 8 to be installed."
+        "Framework-dependent build: requires the .NET 11 Runtime before it will start (see https://github.com/Kindness-Kismet/stelliberty#readme).",
+        "The Mihomo core is bundled as 'data\\core\\clash-mihomo-core.exe' in the app folder."
     ],
     "architecture": {
         "64bit": {
@@ -37,5 +37,8 @@
                 "url": "https://github.com/Kindness-Kismet/stelliberty/releases/download/v$version/stelliberty-v$version-win-arm64.zip"
             }
         }
+    },
+    "suggest": {
+        "windowsdesktop-runtime-11.0": "versions/windowsdesktop-runtime-11.0"
     }
 }
