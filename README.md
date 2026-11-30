@@ -9,7 +9,7 @@
   <a href="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml"><img src="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml/badge.svg" alt="Auto Update status"></a>
 </p>
 
-一个 [Scoop](https://scoop.sh) bucket，收录 55 个代理工具：mihomo / sing-box / Xray / v2ray 内核，各类 GUI 客户端，Tailscale、NetBird 等组网软件，以及 GoodbyeDPI、SNIBypassGUI 这类 DPI / SNI 绕过工具。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
+一个 [Scoop](https://scoop.sh) bucket，收录 56 个代理工具：mihomo / sing-box / Xray / v2ray 内核，各类 GUI 客户端，Tailscale、NetBird 等组网软件，以及 GoodbyeDPI、SNIBypassGUI 这类 DPI / SNI 绕过工具。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
 
 ## 快速开始
 
@@ -79,6 +79,7 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 | [Sockrocket](https://github.com/sockrockets/sockrocket) | Sockrocket Rust 内核客户端，支持 SS / VMess / VLESS / Hysteria2 等 |
 | [Sudoku Desktop](https://github.com/SUDOKU-ASCII/sudoku-desktop) | Sudoku 协议桌面客户端，sudoku:// 节点配合 TUN |
 | [v2rayA](https://github.com/v2rayA/v2rayA) | 浏览器界面的 V2Ray / Xray 管理客户端 |
+| [Proxifier](https://www.proxifier.com/) | 按进程与规则把任意应用的连接转发到 SOCKS / HTTPS 代理（便携版，31 天试用） |
 
 ### 命令行 / TUI
 
