@@ -7,7 +7,7 @@
         "url": "https://github.com/2dust/clashN/blob/main/LICENSE"
     },
     "notes": [
-        "Requires the .NET Desktop Runtime 8 to be installed.",
+        "Requires the .NET 8 Desktop Runtime before it will start (see https://github.com/2dust/clashN#readme).",
         "The Mihomo core is bundled in the 'bin' subdirectory of the app folder."
     ],
     "architecture": {
@@ -32,5 +32,8 @@
                 "extract_dir": "clashN"
             }
         }
+    },
+    "suggest": {
+        "windowsdesktop-runtime-8.0": "versions/windowsdesktop-runtime-8.0"
     }
 }
