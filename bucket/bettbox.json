@@ -1,0 +1,36 @@
+{
+    "version": "1.20.2",
+    "description": "Mihomo GUI client for Windows, macOS, Linux and Android, rebuilt from an early FlClash version.",
+    "homepage": "https://github.com/appshubcc/Bettbox",
+    "license": {
+        "identifier": "GPL-3.0-only",
+        "url": "https://github.com/appshubcc/Bettbox/blob/main/LICENSE"
+    },
+    "notes": [
+        "The Mihomo core is bundled in the app folder.",
+        "TUN mode and system proxy takeover may require running Bettbox as Administrator."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.2/Bettbox-1.20.2-windows-amd64-portable.zip",
+            "hash": "a48a0745029d2ab2755c006f869887a0200e85fa4545c8d69d9f1917de7f5a66",
+            "extract_dir": "Bettbox"
+        }
+    },
+    "bin": "Bettbox.exe",
+    "shortcuts": [
+        [
+            "Bettbox.exe",
+            "Bettbox"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/appshubcc/Bettbox/releases/download/v$version/Bettbox-$version-windows-amd64-portable.zip",
+                "extract_dir": "Bettbox"
+            }
+        }
+    }
+}

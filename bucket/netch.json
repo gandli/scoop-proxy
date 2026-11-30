@@ -1,0 +1,34 @@
+{
+    "version": "2.1.2",
+    "description": "Windows proxy tool that redirects TCP and UDP traffic per process and manages proxy configurations.",
+    "homepage": "https://github.com/netchx/netch",
+    "license": {
+        "identifier": "GPL-3.0-only",
+        "url": "https://github.com/netchx/netch/blob/v2/LICENSE"
+    },
+    "notes": [
+        "Proxy cores (mihomo, sing-box and Xray) are bundled in the 'bin' subdirectory.",
+        "TUN/TAP modes require Npcap and may require running Netch as Administrator."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/netchx/netch/releases/download/2.1.2/Netch-2.1.2-winui-x64-self-contained.7z",
+            "hash": "6963493faeb52e8cb01e94e1eadce5ad92f24b2bb3b944ba14997079bb0a1e58"
+        }
+    },
+    "bin": "Netch.App.exe",
+    "shortcuts": [
+        [
+            "Netch.App.exe",
+            "Netch"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/netchx/netch/releases/download/$version/Netch-$version-winui-x64-self-contained.7z"
+            }
+        }
+    }
+}
