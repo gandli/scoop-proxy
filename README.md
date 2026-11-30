@@ -105,6 +105,10 @@ scoop install proxy/bowel proxy/mihomo proxy/v2rayn
 | [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) | 基于 WinDivert 的 DPI 绕过工具，不提供代理、订阅或 VPN 隧道 |
 | [SNIBypassGUI](https://github.com/racpast/SNIBypassGUI) | 本地 Nginx 反向代理 + DNS 代理的 SNI 绕过工具 |
 
+### 另见
+
+[ProxyBridge](https://github.com/InterceptSuite/ProxyBridge) 是 MIT 协议的进程级 TCP / UDP 转发工具（Proxifier 的开源替代），已由官方 `extras` bucket 收录并紧跟上游更新，直接 `scoop install extras/proxybridge` 即可。本 bucket 不重复收录，避免两个 bucket 同时使用时出现 shim 与快捷方式冲突。
+
 ## 特性
 
 - **每周一自动更新** — 定时 workflow 跟踪上游 release，自动改写版本并回填下载 hash。
