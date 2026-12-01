@@ -9,7 +9,7 @@
   <a href="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml"><img src="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml/badge.svg" alt="Auto Update status"></a>
 </p>
 
-一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理工具，目前 39 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
+一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理工具，目前 40 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
 
 ## 快速开始
 
@@ -72,6 +72,7 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 
 | App | 说明 |
 |---|---|
+| [3proxy](https://github.com/3proxy/3proxy) | 轻量代理服务器套件（HTTP / HTTPS / SOCKS / 端口映射），带插件与流量计数 |
 | [Aether](https://github.com/CluvexStudio/Aether) | Rust 编写的 WARP 命令行客户端，支持 MASQUE / WireGuard，提供本地 SOCKS5 |
 | [brook](https://github.com/txthinking/brook) | 多协议代理 CLI 与服务端（Brook / Shadowsocks / SOCKS5） |
 | [gost](https://github.com/go-gost/gost) | Go 编写的隧道与代理服务端 / 客户端（HTTP / SOCKS / 中继 / 端口转发） |
