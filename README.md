@@ -9,7 +9,7 @@
   <a href="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml"><img src="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml/badge.svg" alt="Auto Update status"></a>
 </p>
 
-一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理工具，目前 33 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
+一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理工具，目前 39 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
 
 ## 快速开始
 
@@ -27,6 +27,12 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 ## 软件收录
 
 各表按名称字典序排列，忽略空格与标点。
+
+### 内核
+
+| App | 说明 |
+|---|---|
+| [clash-rs](https://github.com/ibigbug/clash-rs) | Rust 实现的 Clash 兼容内核 |
 
 ### GUI 客户端
 
@@ -67,6 +73,8 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 | App | 说明 |
 |---|---|
 | [Aether](https://github.com/CluvexStudio/Aether) | Rust 编写的 WARP 命令行客户端，支持 MASQUE / WireGuard，提供本地 SOCKS5 |
+| [brook](https://github.com/txthinking/brook) | 多协议代理 CLI 与服务端（Brook / Shadowsocks / SOCKS5） |
+| [gost](https://github.com/go-gost/gost) | Go 编写的隧道与代理服务端 / 客户端（HTTP / SOCKS / 中继 / 端口转发） |
 
 ### 组网与远程
 
@@ -79,6 +87,9 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 
 | App | 说明 |
 |---|---|
+| [CloudflareSpeedTest](https://github.com/XIU2/CloudflareSpeedTest) | Cloudflare 优选 IP 延迟与测速工具 |
+| [mosdns](https://github.com/IrineSistiana/mosdns) | DNS 分流转发引擎，常与 mihomo 搭配 |
+| [ProxiFyre](https://github.com/wiresock/proxifyre) | 进程级 SOCKS5 / HTTPS 强转，Topshelf 服务 + 配置 UI |
 | [SNIBypassGUI](https://github.com/racpast/SNIBypassGUI) | 本地 Nginx 反向代理 + DNS 代理的 SNI 绕过工具 |
 
 ### 官方 bucket 已收录
