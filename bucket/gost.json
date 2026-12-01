@@ -1,0 +1,34 @@
+{
+    "version": "3.3.3",
+    "description": "Tunnel and proxy server and client supporting HTTP, HTTPS, SOCKS4/5, Shadowsocks, relays, port forwarding and chained hops, written in Go.",
+    "homepage": "https://github.com/go-gost/gost",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/go-gost/gost/blob/master/LICENSE"
+    },
+    "notes": [
+        "Configuration is documented at https://gost.run ."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_windows_amd64.zip",
+            "hash": "b00441624a66ebed94a2ddcc01ab2832069f053e6ca0abf19d7104b84fad1f78"
+        },
+        "arm64": {
+            "url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_windows_arm64.zip",
+            "hash": "9bdba3d429dbaa1f926b1a2e75a5e35d427129c5ae9dbebcaf1a929d8ab570d6"
+        }
+    },
+    "bin": "gost.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/go-gost/gost/releases/download/v$version/gost_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/go-gost/gost/releases/download/v$version/gost_$version_windows_arm64.zip"
+            }
+        }
+    }
+}
