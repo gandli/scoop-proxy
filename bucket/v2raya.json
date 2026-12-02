@@ -6,9 +6,7 @@
         "identifier": "AGPL-3.0-only",
         "url": "https://github.com/v2rayA/v2rayA/blob/main/LICENSE"
     },
-    "notes": [
-        "The binary is renamed to 'v2raya.exe' on download."
-    ],
+    "notes": "The binary is renamed to 'v2raya.exe' on download.",
     "architecture": {
         "64bit": {
             "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.16/v2raya_windows_x64_2.5.16.exe#/v2raya.exe",

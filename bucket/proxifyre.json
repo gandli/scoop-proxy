@@ -32,6 +32,7 @@
             "ProxiFyre"
         ]
     ],
+    "persist": "config.json",
     "checkver": "github",
     "autoupdate": {
         "architecture": {

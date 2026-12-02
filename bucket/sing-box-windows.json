@@ -6,9 +6,7 @@
         "identifier": "MIT",
         "url": "https://github.com/xinggaoya/sing-box-windows/blob/master/LICENSE"
     },
-    "notes": [
-        "TUN mode and system proxy takeover may require running the client as Administrator."
-    ],
+    "notes": "TUN mode and system proxy takeover may require running the client as Administrator.",
     "architecture": {
         "64bit": {
             "url": "https://github.com/xinggaoya/sing-box-windows/releases/download/v2.4.0/sing-box-windows-portable.zip",
