@@ -6,9 +6,7 @@
         "identifier": "MIT",
         "url": "https://github.com/go-gost/gost/blob/master/LICENSE"
     },
-    "notes": [
-        "Configuration is documented at https://gost.run ."
-    ],
+    "notes": "Configuration is documented at https://gost.run.",
     "architecture": {
         "64bit": {
             "url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_windows_amd64.zip",

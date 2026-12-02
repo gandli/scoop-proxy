@@ -10,7 +10,6 @@
         "Uninstall runs Kiri's cleanup script to remove its WSL distro, Docker context and PATH entries. Removing the *.kiri.local DNS rule may still need administrator approval; if it remains, run the command printed by the script in an elevated PowerShell.",
         "The kiri CLI talks to the local Kiri GUI, so keep Kiri running before using 'kiri run', 'kiri ps', etc."
     ],
-    "pre_uninstall": "if ($cmd -eq 'uninstall') { & \"$dir\\kiri.ps1\" -Uninstall -IfSetUp }",
     "architecture": {
         "64bit": {
             "url": "https://github.com/libracoder/kiri/releases/download/v0.3.0/Kiri-0.3.0-x86_64.msi",
@@ -30,6 +29,7 @@
             "Kiri"
         ]
     ],
+    "pre_uninstall": "if ($cmd -eq 'uninstall') { & \"$dir\\kiri.ps1\" -Uninstall -IfSetUp }",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
