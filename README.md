@@ -81,7 +81,7 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 
 | App | 说明 |
 |---|---|
-| [Kiri](https://github.com/libracoder/kiri) | 轻量容器运行时，内置本地域名与 Ngrok 替代隧道（需 WSL 2） |
+| [Kiri](https://runkiri.com) | 跑在 WSL 2 里的现代容器运行时，兼容 docker CLI / Compose / buildx / Engine API |
 | [UU Remote 网易UU远程](https://uuyc.163.com/) | 网易远程桌面访问与控制工具（需管理员权限） |
 
 ### 辅助工具

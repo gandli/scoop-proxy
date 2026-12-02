@@ -1,40 +1,44 @@
 {
-    "version":  "0.3.0",
-    "description":  "A tiny, fast container runtime for Windows (WSL 2), macOS and Linux, with local domains and a built-in Ngrok alternative.",
-    "homepage":  "https://github.com/libracoder/kiri",
-    "license":  "Apache-2.0",
-    "notes":  [
-                  "Kiri needs WSL 2. Launch kiri-win.exe (Kiri in the Start menu) once to complete first-run setup; Windows may ask for administrator rights to enable Virtual Machine Platform.",
-                  "The kiri CLI talks to the local Kiri GUI, so keep Kiri running before using \u0027kiri run\u0027, \u0027kiri ps\u0027, etc."
-              ],
-    "architecture":  {
-                         "64bit":  {
-                                       "url":  "https://github.com/libracoder/kiri/releases/download/v0.3.0/Kiri-0.3.0-x86_64.msi",
-                                       "extract_dir":  "LocalApp\\Kiri",
-                                       "hash":  "54a4908b9d8818cf6d5c6d9d4e4574513bf67e04463794c4587c68d6a83c5de7"
-                                   },
-                         "arm64":  {
-                                       "url":  "https://github.com/libracoder/kiri/releases/download/v0.3.0/Kiri-0.3.0-arm64.msi",
-                                       "extract_dir":  "LocalApp\\Kiri",
-                                       "hash":  "ea0429774511c8076e73836203a08db44ea03c6a850482b2e54298b4aa4b0451"
-                                   }
-                     },
-    "bin":  "bin\\kiri.exe",
-    "shortcuts":  [
-                      [
-                          "kiri-win.exe",
-                          "Kiri"
-                      ]
-                  ],
-    "checkver":  "github",
-    "autoupdate":  {
-                       "architecture":  {
-                                            "64bit":  {
-                                                          "url":  "https://github.com/libracoder/kiri/releases/download/v$version/Kiri-$version-x86_64.msi"
-                                                      },
-                                            "arm64":  {
-                                                          "url":  "https://github.com/libracoder/kiri/releases/download/v$version/Kiri-$version-arm64.msi"
-                                                      }
-                                        }
-                   }
+    "version": "0.3.0",
+    "description": "Modern container runtime that runs Docker containers on Windows via WSL 2, compatible with the docker CLI, Compose, buildx and the Docker Engine API.",
+    "homepage": "https://runkiri.com",
+    "license": "Apache-2.0",
+    "notes": [
+        "Requires Windows 10/11 with WSL 2. Open Kiri after installing to run its first-run setup: it installs the engine, configures the Docker context, and adds the bundled CLI to your user PATH. It may ask for administrator approval to enable WSL or configure DNS.",
+        "Scoop extracts the MSI instead of running its installer actions, so no MSI registry entry is created; Kiri's first-run setup copies its bundle to %LOCALAPPDATA%\\Kiri.",
+        "Kiri ships a built-in updater. Disable automatic updates in Kiri's Settings and use 'scoop update kiri' to keep the Scoop-managed version current.",
+        "Uninstall runs Kiri's cleanup script to remove its WSL distro, Docker context and PATH entries. Removing the *.kiri.local DNS rule may still need administrator approval; if it remains, run the command printed by the script in an elevated PowerShell.",
+        "The kiri CLI talks to the local Kiri GUI, so keep Kiri running before using 'kiri run', 'kiri ps', etc."
+    ],
+    "pre_uninstall": "if ($cmd -eq 'uninstall') { & \"$dir\\kiri.ps1\" -Uninstall -IfSetUp }",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/libracoder/kiri/releases/download/v0.3.0/Kiri-0.3.0-x86_64.msi",
+            "extract_dir": "LocalApp\\Kiri",
+            "hash": "54a4908b9d8818cf6d5c6d9d4e4574513bf67e04463794c4587c68d6a83c5de7"
+        },
+        "arm64": {
+            "url": "https://github.com/libracoder/kiri/releases/download/v0.3.0/Kiri-0.3.0-arm64.msi",
+            "extract_dir": "LocalApp\\Kiri",
+            "hash": "ea0429774511c8076e73836203a08db44ea03c6a850482b2e54298b4aa4b0451"
+        }
+    },
+    "bin": "bin\\kiri.exe",
+    "shortcuts": [
+        [
+            "kiri-win.exe",
+            "Kiri"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/libracoder/kiri/releases/download/v$version/Kiri-$version-x86_64.msi"
+            },
+            "arm64": {
+                "url": "https://github.com/libracoder/kiri/releases/download/v$version/Kiri-$version-arm64.msi"
+            }
+        }
+    }
 }
