@@ -7,7 +7,9 @@
 .DESCRIPTION
     Layer 1 runs offline and encodes the mistakes that used to reach main: an
     architecture without an autoupdate counterpart, a version literal in a path
-    the weekly job cannot rewrite, and a checkver that silently truncates a tag.
+    the weekly job cannot rewrite, a checkver that silently truncates a tag, and
+    the contributing-guideline style rules (field order, single-item string
+    arrays, sentence punctuation).
 
 .PARAMETER SkipOnline
     Keep the layer 1 and 2 checks, skip the URL liveness probes.
@@ -163,6 +165,51 @@ foreach ($f in $manifests) {
     }
     if ($defaultGithubRegex -and $version -notmatch '^(?:v|V)?[\d.-]+$') {
         Write-Result $false "$name checkver resolves the whole tag" 'the default github regex truncates this version, give checkver an explicit regex'
+    }
+
+    # contributing-guideline style: fields in the documented order, single-item
+    # arrays written as strings, descriptions and notes as complete sentences
+    $fieldOrder = @(
+        'version', 'description', 'homepage', 'license', 'notes', 'depends', 'suggest',
+        'architecture', 'extract_dir', 'extract_to', 'pre_install', 'installer', 'post_install',
+        'env_add_path', 'env_set', 'bin', 'shortcuts', 'persist', 'pre_uninstall', 'uninstaller',
+        'post_uninstall', 'checkver', 'autoupdate'
+    )
+    $present = @($m.PSObject.Properties.Name | Where-Object { $fieldOrder -contains $_ })
+    for ($i = 1; $i -lt $present.Count; $i++) {
+        $prev = $fieldOrder.IndexOf($present[$i - 1])
+        $cur = $fieldOrder.IndexOf($present[$i])
+        if ($cur -lt $prev) {
+            Write-Result $false "$name field order" "'$($present[$i])' appears after '$($present[$i - 1])'; follow the guideline field order"
+            break
+        }
+    }
+
+    foreach ($field in 'notes', 'pre_install', 'post_install', 'persist') {
+        $value = $m.$field
+        if ($value -is [array] -and $value.Count -eq 1 -and $value[0] -is [string]) {
+            Write-Result $false "$name $field is a string" 'single-item arrays are written as strings'
+        }
+    }
+    foreach ($arch in $archNames) {
+        foreach ($field in 'pre_install', 'post_install') {
+            $value = $m.architecture.$arch.$field
+            if ($value -is [array] -and $value.Count -eq 1 -and $value[0] -is [string]) {
+                Write-Result $false "$name/$arch $field is a string" 'single-item arrays are written as strings'
+            }
+        }
+    }
+
+    $notesList = @()
+    if ($m.notes) { $notesList = @($m.notes) }
+    foreach ($note in $notesList) {
+        if ($note -and $note -notmatch '[.!?）)"]$') {
+            $excerpt = if ($note.Length -gt 40) { $note.Substring($note.Length - 40) } else { $note }
+            Write-Result $false "$name notes end with punctuation" "notes are sentences; this one ends with '$excerpt'"
+        }
+    }
+    if ($m.description -and $m.description -notmatch '[.!?]$') {
+        Write-Result $false "$name description ends with a sentence" 'descriptions are sentences ending with a period'
     }
 }
 Write-Result $true "static rules ($($manifests.Count) manifests, $archEntries architecture entries)"
