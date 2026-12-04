@@ -9,7 +9,7 @@
   <a href="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml"><img src="https://github.com/gandli/scoop-proxy/actions/workflows/auto-update.yml/badge.svg" alt="Auto Update status"></a>
 </p>
 
-一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理与终端工具，目前 41 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
+一个 [Scoop](https://scoop.sh) bucket，只收录官方 bucket（`main` / `extras` / `versions`）尚未打包的代理与终端工具，目前 42 个：各类 GUI 客户端、组网软件，以及 DPI / SNI 绕过工具。官方已有的（mihomo、sing-box、v2rayN、Tailscale 等）不在这里重复一份，安装方式见下方[官方 bucket 已收录](#官方-bucket-已收录)。所有 manifest 由每周一定时工作流自动跟踪上游版本，无需手动维护。
 
 ## 快速开始
 
@@ -84,10 +84,11 @@ scoop install proxy/bowel proxy/husi proxy/v2raya
 | [Kiri](https://runkiri.com) | 跑在 WSL 2 里的现代容器运行时，兼容 docker CLI / Compose / buildx / Engine API |
 | [UU Remote 网易UU远程](https://uuyc.163.com/) | 网易远程桌面访问与控制工具（需管理员权限） |
 
-### 终端
+### 终端 / Agent 工作台
 
 | App | 说明 |
 |---|---|
+| [Lody](https://lody.ai) | 编码 agent 的远程控制与团队工作台：本机跑 CLI agent，手机 / 桌面端审查 diff |
 | [Rex](https://www.superlogical.com/rex) | 现代终端（Windows alpha）：面板、会话、远程主机与命令面板 |
 
 ### 辅助工具
