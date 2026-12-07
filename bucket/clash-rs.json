@@ -1,35 +1,35 @@
 {
-    "version": "0.10.12",
-    "description": "Clash compatible proxy core written in Rust, with rule-based routing and the Clash YAML profile format.",
-    "homepage": "https://github.com/ibigbug/clash-rs",
-    "license": {
-        "identifier": "Apache-2.0",
-        "url": "https://github.com/ibigbug/clash-rs/blob/master/LICENSE"
-    },
-    "notes": [
-        "Static CRT build, so no Visual C++ redistributable is needed.",
-        "The binary is renamed to 'clash-rs.exe' on download; configuration follows the Clash YAML format."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/ibigbug/clash-rs/releases/download/v0.10.12/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
-            "hash": "59020b921bae6c1b7e2ac25afd3a64934e2902114da32a4ccb40d64d1905b00b"
-        },
-        "arm64": {
-            "url": "https://github.com/ibigbug/clash-rs/releases/download/v0.10.12/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
-            "hash": "805603edd50ef64cb9a83ff6d3af76a29fc018a86320c450fb3abf853577fd90"
-        }
-    },
-    "bin": "clash-rs.exe",
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
-            },
-            "arm64": {
-                "url": "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
-            }
-        }
-    }
+    "version":  "0.11.0",
+    "description":  "Clash compatible proxy core written in Rust, with rule-based routing and the Clash YAML profile format.",
+    "homepage":  "https://github.com/ibigbug/clash-rs",
+    "license":  {
+                    "identifier":  "Apache-2.0",
+                    "url":  "https://github.com/ibigbug/clash-rs/blob/master/LICENSE"
+                },
+    "notes":  [
+                  "Static CRT build, so no Visual C++ redistributable is needed.",
+                  "The binary is renamed to \u0027clash-rs.exe\u0027 on download; configuration follows the Clash YAML format."
+              ],
+    "architecture":  {
+                         "64bit":  {
+                                       "url":  "https://github.com/ibigbug/clash-rs/releases/download/v0.11.0/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
+                                       "hash":  "55cd756fd606203cba3b33da1cb4c70a2bcb39ef34a16b54f0af53a6482c049f"
+                                   },
+                         "arm64":  {
+                                       "url":  "https://github.com/ibigbug/clash-rs/releases/download/v0.11.0/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe",
+                                       "hash":  "aa7615749bc387ab1cd9f90b4aedaaed05d2b56157c43d9cb414306346ef047f"
+                                   }
+                     },
+    "bin":  "clash-rs.exe",
+    "checkver":  "github",
+    "autoupdate":  {
+                       "architecture":  {
+                                            "64bit":  {
+                                                          "url":  "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-x86_64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
+                                                      },
+                                            "arm64":  {
+                                                          "url":  "https://github.com/ibigbug/clash-rs/releases/download/v$version/clash-rs-aarch64-pc-windows-msvc-static-crt.exe#/clash-rs.exe"
+                                                      }
+                                        }
+                   }
 }
