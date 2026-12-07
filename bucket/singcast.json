@@ -1,41 +1,41 @@
 {
-    "version": "1.3.1",
-    "description": "Open-source multi-platform proxy client derived from Clash for Flutter, converting Clash, sing-box and V2Ray subscriptions into sing-box configurations.",
-    "homepage": "https://github.com/mapleafgo/singcast",
-    "license": {
-        "identifier": "GPL-3.0-only",
-        "url": "https://github.com/mapleafgo/singcast/blob/singcast/LICENSE"
-    },
-    "notes": [
-        "The customized sing-box core is bundled as 'singcast-core.exe' in the app folder.",
-        "TUN mode may require running SingCast as Administrator."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/mapleafgo/singcast/releases/download/v1.3.1/singcast-1.3.1-windows-amd64-portable.zip",
-            "hash": "0e096317bffd9cc4ea06b4cc536a73a496bce3f58e94b0d10ff9ada9e9d3975a"
-        },
-        "arm64": {
-            "url": "https://github.com/mapleafgo/singcast/releases/download/v1.3.1/singcast-1.3.1-windows-arm64-portable.zip",
-            "hash": "157cfd4bf4bbe181c47368ba10ce72cc957f5c64938a5573c72e253d735cdd57"
-        }
-    },
-    "bin": "singcast.exe",
-    "shortcuts": [
-        [
-            "singcast.exe",
-            "SingCast"
-        ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/mapleafgo/singcast/releases/download/v$version/singcast-$version-windows-amd64-portable.zip"
-            },
-            "arm64": {
-                "url": "https://github.com/mapleafgo/singcast/releases/download/v$version/singcast-$version-windows-arm64-portable.zip"
-            }
-        }
-    }
+    "version":  "1.3.2",
+    "description":  "Open-source multi-platform proxy client derived from Clash for Flutter, converting Clash, sing-box and V2Ray subscriptions into sing-box configurations.",
+    "homepage":  "https://github.com/mapleafgo/singcast",
+    "license":  {
+                    "identifier":  "GPL-3.0-only",
+                    "url":  "https://github.com/mapleafgo/singcast/blob/singcast/LICENSE"
+                },
+    "notes":  [
+                  "The customized sing-box core is bundled as \u0027singcast-core.exe\u0027 in the app folder.",
+                  "TUN mode may require running SingCast as Administrator."
+              ],
+    "architecture":  {
+                         "64bit":  {
+                                       "url":  "https://github.com/mapleafgo/singcast/releases/download/v1.3.2/singcast-1.3.2-windows-amd64-portable.zip",
+                                       "hash":  "03c7034ee577387b6820c667d37d3b10d80d6fa6b0f287c06ff5d5892c57c3e3"
+                                   },
+                         "arm64":  {
+                                       "url":  "https://github.com/mapleafgo/singcast/releases/download/v1.3.2/singcast-1.3.2-windows-arm64-portable.zip",
+                                       "hash":  "0d6a4e5ef826e476b3f1d7dddfd0e2a3733ba582b6c4fb5fd73786ad95c9eb48"
+                                   }
+                     },
+    "bin":  "singcast.exe",
+    "shortcuts":  [
+                      [
+                          "singcast.exe",
+                          "SingCast"
+                      ]
+                  ],
+    "checkver":  "github",
+    "autoupdate":  {
+                       "architecture":  {
+                                            "64bit":  {
+                                                          "url":  "https://github.com/mapleafgo/singcast/releases/download/v$version/singcast-$version-windows-amd64-portable.zip"
+                                                      },
+                                            "arm64":  {
+                                                          "url":  "https://github.com/mapleafgo/singcast/releases/download/v$version/singcast-$version-windows-arm64-portable.zip"
+                                                      }
+                                        }
+                   }
 }
