@@ -1,5 +1,5 @@
 {
-    "version":  "2.4.6",
+    "version":  "2.4.9",
     "description":  "Husi is a non-professional proxy-set-based multiplatform proxy tool set and dashboard.",
     "homepage":  "https://github.com/xchacha20-poly1305/husi",
     "license":  {
@@ -13,11 +13,11 @@
               ],
     "architecture":  {
                          "64bit":  {
-                                       "url":  "https://github.com/xchacha20-poly1305/husi/releases/download/v2.4.6/fr.husi-2.4.6-windows-amd64-jbr.zip",
-                                       "hash":  "14dd09d1a186cc183e84b70855b28f960a2f70b73455420451d8f093780b116b"
+                                       "url":  "https://github.com/xchacha20-poly1305/husi/releases/download/v2.4.9/fr.husi-2.4.9-windows-amd64-jbr.zip",
+                                       "hash":  "bcadc83481ff4f52cd9a043e67dc87e71882154dcaec5d9f20b58b6a5254eb53"
                                    }
                      },
-    "extract_dir":  "Husi-2.4.6-windows-amd64-jbr",
+    "extract_dir":  "Husi-2.4.9-windows-amd64-jbr",
     "bin":  "Husi.exe",
     "shortcuts":  [
                       [
