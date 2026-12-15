@@ -1,5 +1,5 @@
 {
-    "version":  "26.12.1",
+    "version":  "26.12.2",
     "description":  "Cross-platform Xray-core client for own nodes and subscriptions, with several configuration modes, rule routing, import and backup.",
     "homepage":  "https://github.com/YuanDevTeam/OneXray",
     "license":  {
@@ -12,12 +12,12 @@
               ],
     "architecture":  {
                          "64bit":  {
-                                       "url":  "https://github.com/YuanDevTeam/OneXray/releases/download/v26.12.1/OneXray-windows-amd64.zip",
-                                       "hash":  "3f00ae7fe5bbe8472354603b1e8ad0c4def1b688f5adc64554778acf7abaada1"
+                                       "url":  "https://github.com/YuanDevTeam/OneXray/releases/download/v26.12.2/OneXray-windows-amd64.zip",
+                                       "hash":  "e0c068ee5728b8c925ed739382ba13631ac4aed324fc1dcbf6dfad3b9b9aa246"
                                    },
                          "arm64":  {
-                                       "url":  "https://github.com/YuanDevTeam/OneXray/releases/download/v26.12.1/OneXray-windows-arm64.zip",
-                                       "hash":  "1b13314703b7dd1e77c1c5e9fcfcf9944bb7a664dcefe0e90e2d6a67b69f27d5"
+                                       "url":  "https://github.com/YuanDevTeam/OneXray/releases/download/v26.12.2/OneXray-windows-arm64.zip",
+                                       "hash":  "06b43560a7372ff875685eddca10e90f5a7788e8b986752fd86463e9453bc104"
                                    }
                      },
     "bin":  "OneXray.exe",
